@@ -13,15 +13,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#F7F5EE">
 <title>Rootlet - calm, low-stimulation games for ages 1-4</title>
 <meta name="description" content="68 hand-drawn nature games for toddlers. No timers, no scores, no ads, no subscription. The app falls asleep when play time is over.">
 <meta property="og:title" content="Rootlet - screen time without the sugar rush">
 <meta property="og:description" content="68 calm games for ages 1-4. No ads, no subscription, works offline. One-time $4.99.">
-<meta property="og:image" content="rootlet-logo.png">
+<meta property="og:image" content="https://rootletmobile.com/rootlet-logo.png">
+<meta property="og:url" content="https://rootletmobile.com/">
 <meta property="og:type" content="website">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   :root {
+    color-scheme: only light; /* stops Chrome/Samsung auto-dark from inverting the page */
     --sand: #F7F5EE;
     --ink: #2D3A36;
     --moss: #7A936E;
@@ -61,7 +65,7 @@
   .cta .badge-android { height: 80px; width: auto; margin: -13px; }
   .note { text-align: center; font-size: 15px; color: var(--muted); }
   .note a { color: var(--moss); }
-  .shots { display: flex; gap: 16px; justify-content: center; margin: 56px auto 8px; }
+  .shots { display: flex; gap: 16px; justify-content: center; margin: 56px auto 40px; }
   .shots img {
     flex: 1 1 0;
     min-width: 0;
