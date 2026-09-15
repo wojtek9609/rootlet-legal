@@ -1,54 +1,200 @@
 <!DOCTYPE html>
+<!--
+  Rootlet landing page - cel dla linku w bio i wszystkich reklam.
+
+  Zrodlo: planning/marketing/landing/. Kopia do publikacji lezy w docs/ (obok
+  privacy-policy/ i terms/) - stamtad trafia do repo rootlet-legal (GitHub Pages)
+  i jest pod https://wojtek9609.github.io/rootlet-legal/
+
+  Wersja premierowa (2026-09-15): przyciski prowadza do App Store i Google Play,
+  bez placeholderow i bez waitlisty.
+-->
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rootlet - Calm Games for Little Explorers</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      line-height: 1.7;
-      color: #2D2A25;
-      background: #F7F5EE;
-      padding: 60px 20px;
-      text-align: center;
-    }
-    .container { max-width: 520px; margin: 0 auto; }
-    h1 { font-size: 36px; margin-bottom: 8px; color: #3A5A40; }
-    .tagline { font-size: 18px; color: #6B6560; margin-bottom: 40px; }
-    .links { display: flex; flex-direction: column; gap: 12px; align-items: center; }
-    .links a {
-      display: block;
-      padding: 14px 32px;
-      background: #3A5A40;
-      color: #F7F5EE;
-      text-decoration: none;
-      border-radius: 14px;
-      font-weight: 600;
-      font-size: 16px;
-      width: 260px;
-    }
-    .links a:hover { background: #2D4A33; }
-    .contact {
-      margin-top: 48px;
-      font-size: 14px;
-      color: #6B6560;
-    }
-    .contact a { color: #3A5A40; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rootlet - calm, low-stimulation games for ages 1-4</title>
+<meta name="description" content="68 hand-drawn nature games for toddlers. No timers, no scores, no ads, no subscription. The app falls asleep when play time is over.">
+<meta property="og:title" content="Rootlet - screen time without the sugar rush">
+<meta property="og:description" content="68 calm games for ages 1-4. No ads, no subscription, works offline. One-time $4.99.">
+<meta property="og:image" content="rootlet-logo.png">
+<meta property="og:type" content="website">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --sand: #F7F5EE;
+    --ink: #2D3A36;
+    --moss: #7A936E;
+    --muted: #55605C;
+    --bark: #B3CDBC;
+    --meadow: #E4EBE6;
+  }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: var(--sand);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+  header { text-align: center; padding: 64px 0 8px; }
+  header img { display: block; height: 132px; width: auto; margin: 0 auto; }
+  .badge {
+    display: inline-block;
+    margin: 28px 0 20px;
+    padding: 7px 18px;
+    border: 1.5px solid var(--moss);
+    border-radius: 999px;
+    background: rgba(122, 147, 110, 0.14);
+    color: var(--ink);
+    font-size: 15px;
+    letter-spacing: 0.02em;
+  }
+  h1 { font-size: 42px; line-height: 1.2; letter-spacing: -0.01em; }
+  .sub { font-size: 20px; color: var(--muted); margin: 18px auto 0; max-width: 30em; }
+  .cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin: 36px 0 10px; }
+  .cta a {
+    display: block;
+    min-width: 240px;
+    padding: 16px 28px;
+    border-radius: 16px;
+    text-decoration: none;
+    font-size: 17px;
+    text-align: center;
+  }
+  .primary { background: var(--moss); color: var(--sand); }
+  .primary:hover { background: #6B8460; }
+  .secondary { background: transparent; color: var(--ink); border: 1.5px solid var(--bark); }
+  .secondary:hover { background: var(--meadow); }
+  .note { text-align: center; font-size: 15px; color: var(--muted); }
+  .note a { color: var(--moss); }
+  .shots { display: flex; gap: 16px; justify-content: center; margin: 56px 0 8px; }
+  .shots img {
+    flex: 1 1 0;
+    min-width: 0;
+    height: auto;
+    max-width: 220px;
+    border-radius: 18px;
+    border: 1.5px solid var(--bark);
+    box-shadow: 0 10px 28px rgba(45, 58, 54, 0.10);
+  }
+  section { padding: 52px 0; }
+  h2 { font-size: 28px; margin-bottom: 14px; }
+  p.body { font-size: 18px; color: var(--muted); }
+  .quote {
+    margin: 26px 0 0;
+    padding: 22px 26px;
+    background: var(--meadow);
+    border-radius: 18px;
+    font-size: 19px;
+    color: var(--ink);
+  }
+  .quote span { display: block; font-size: 15px; color: var(--muted); margin-top: 8px; }
+  ul.proof { list-style: none; margin-top: 20px; }
+  ul.proof li {
+    font-size: 18px;
+    padding: 14px 0 14px 30px;
+    border-bottom: 1px solid rgba(179, 205, 188, 0.6);
+    position: relative;
+  }
+  ul.proof li:before { content: '+'; position: absolute; left: 4px; color: var(--moss); }
+  .price {
+    text-align: center;
+    background: var(--meadow);
+    border-radius: 22px;
+    padding: 38px 26px;
+  }
+  .price strong { font-size: 34px; display: block; }
+  .price em { font-style: normal; color: var(--muted); font-size: 17px; }
+  .faq h3 { font-size: 19px; margin: 26px 0 6px; }
+  footer {
+    text-align: center;
+    padding: 48px 0 64px;
+    font-size: 15px;
+    color: var(--muted);
+    border-top: 1px solid rgba(179, 205, 188, 0.6);
+    margin-top: 20px;
+  }
+  footer a { color: var(--moss); }
+  @media (max-width: 560px) {
+    h1 { font-size: 32px; }
+    .sub { font-size: 18px; }
+    header { padding-top: 44px; }
+    header img { height: 104px; }
+    .cta a { min-width: 100%; }
+    .shots { gap: 10px; }
+  }
+</style>
 </head>
 <body>
-  <div class="container">
-    <h1>Rootlet</h1>
-    <p class="tagline">Calm games for little explorers, ages 1-6.</p>
-    <div class="links">
-      <a href="privacy-policy/">Privacy Policy</a>
-      <a href="terms/">Terms of Service</a>
-    </div>
-    <p class="contact">
-      Contact: <a href="mailto:voytecode@gmail.com">voytecode@gmail.com</a>
-    </p>
+
+<header class="wrap">
+  <img src="rootlet-logo.png" alt="Rootlet">
+  <div class="badge">Now on the App Store and Google Play</div>
+  <h1>Screen time without the sugar rush</h1>
+  <p class="sub">68 hand-drawn nature games for ages 1-4. No timers, no scores, nothing to lose. When play time is over, the app falls asleep on its own.</p>
+  <div class="cta">
+    <a class="primary" href="https://apps.apple.com/us/app/rootlet-calm-kids-games/id6799109799">Download on the App Store</a>
+    <a class="secondary" href="https://play.google.com/store/apps/details?id=com.rootlet.app">Get it on Google Play</a>
   </div>
+  <p class="note">Free to try - 36 games, no account, no ads.</p>
+</header>
+
+<div class="wrap shots">
+  <img src="shot-home.jpg" alt="Rootlet home screen">
+  <img src="shot-counting.jpg" alt="A counting game in Rootlet">
+  <img src="shot-listen.jpg" alt="Listening to animal sounds in Rootlet">
+</div>
+
+<section class="wrap">
+  <h2>It ends by itself</h2>
+  <p class="body">The hardest part of screen time is the ending. In Rootlet you set 5 to 30 minutes behind a parent gate. When the time runs out there is no beep, no countdown and no frozen screen. The whole app fades into a watercolor sunset and says goodnight.</p>
+  <p class="quote">
+    "Time to rest, little one. You did wonderfully today."
+    <span>What your child sees when play time is over.</span>
+  </p>
+</section>
+
+<section class="wrap">
+  <h2>Calm on purpose</h2>
+  <ul class="proof">
+    <li>68 games across three age bands: 1-2, 2-3 and 3-4</li>
+    <li>No timers, no scores, no losing - nothing to fail and nothing to rage-quit</li>
+    <li>Real animal sounds from 10 nature worlds, not screaming cartoons</li>
+    <li>Teeth, bath and bedtime turned into a gentle daily ritual</li>
+    <li>Parent room behind a math gate: play time, weekly skills, off-screen play ideas</li>
+    <li>No ads, no account, no analytics. Works fully offline.</li>
+    <li>English, Polish, German, French, Italian and Spanish</li>
+  </ul>
+</section>
+
+<section class="wrap">
+  <div class="price">
+    <strong>$4.99 once</strong>
+    <em>36 of the 68 games are free, plus 5 premium games to try every day.<br>One purchase unlocks everything forever. No subscription, ever.</em>
+  </div>
+</section>
+
+<section class="wrap faq">
+  <h2>Questions parents ask</h2>
+  <h3>Really no ads?</h3>
+  <p class="body">None. No banners, no reward videos, no cross-promotion of other apps, and no third-party analytics either. That is also why there is a price tag.</p>
+  <h3>What ages is it actually for?</h3>
+  <p class="body">One to four. The three age bands change what appears: sensory taps and first sounds at 1-2, sorting and patterns at 2-3, mazes, counting and first letters at 3-4.</p>
+  <h3>What happens to my child's data?</h3>
+  <p class="body">It never leaves the device. There is no account, no login, no cloud and no tracking. The app works with the phone in airplane mode.</p>
+  <h3>What if my child does not take to it?</h3>
+  <p class="body">Then you have paid nothing. Half the games are free forever, and the paid unlock is a one-time purchase you can make later, or never.</p>
+</section>
+
+<footer class="wrap">
+  <p>
+    <a href="privacy-policy/">Privacy Policy</a> &nbsp;&middot;&nbsp;
+    <a href="terms/">Terms of Service</a> &nbsp;&middot;&nbsp;
+    <a href="mailto:voytecode@gmail.com">voytecode@gmail.com</a>
+  </p>
+  <p style="margin-top:12px">Made by a parent, for ages 1 to 4.</p>
+</footer>
+
 </body>
 </html>
