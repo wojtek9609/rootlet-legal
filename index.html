@@ -53,22 +53,15 @@
   h1 { font-size: 42px; line-height: 1.2; letter-spacing: -0.01em; }
   .sub { font-size: 20px; color: var(--muted); margin: 18px auto 0; max-width: 30em; }
   .cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin: 36px 0 10px; }
-  .cta a {
-    display: block;
-    min-width: 240px;
-    padding: 16px 28px;
-    border-radius: 16px;
-    text-decoration: none;
-    font-size: 17px;
-    text-align: center;
-  }
-  .primary { background: var(--moss); color: var(--sand); }
-  .primary:hover { background: #6B8460; }
-  .secondary { background: transparent; color: var(--ink); border: 1.5px solid var(--bark); }
-  .secondary:hover { background: var(--meadow); }
+  .cta a { display: block; line-height: 0; }
+  .cta a:hover { opacity: 0.85; }
+  /* Official store badges. Google's PNG has built-in transparent padding,
+     so it is rendered taller to match the visible height of Apple's badge. */
+  .cta .badge-ios { height: 54px; width: auto; }
+  .cta .badge-android { height: 80px; width: auto; margin: -13px; }
   .note { text-align: center; font-size: 15px; color: var(--muted); }
   .note a { color: var(--moss); }
-  .shots { display: flex; gap: 16px; justify-content: center; margin: 56px 0 8px; }
+  .shots { display: flex; gap: 16px; justify-content: center; margin: 56px auto 8px; }
   .shots img {
     flex: 1 1 0;
     min-width: 0;
@@ -121,7 +114,6 @@
     .sub { font-size: 18px; }
     header { padding-top: 44px; }
     header img { height: 104px; }
-    .cta a { min-width: 100%; }
     .shots { gap: 10px; }
   }
 </style>
@@ -134,8 +126,8 @@
   <h1>Screen time without the sugar rush</h1>
   <p class="sub">68 hand-drawn nature games for ages 1-4. No timers, no scores, nothing to lose. When play time is over, the app falls asleep on its own.</p>
   <div class="cta">
-    <a class="primary" href="https://apps.apple.com/us/app/rootlet-calm-kids-games/id6799109799">Download on the App Store</a>
-    <a class="secondary" href="https://play.google.com/store/apps/details?id=com.rootlet.app">Get it on Google Play</a>
+    <a href="https://apps.apple.com/us/app/rootlet-calm-kids-games/id6799109799"><img class="badge-ios" src="badge-app-store.svg" alt="Download on the App Store"></a>
+    <a href="https://play.google.com/store/apps/details?id=com.rootlet.app"><img class="badge-android" src="badge-google-play.png" alt="Get it on Google Play"></a>
   </div>
   <p class="note">Free to try - 36 games, no account, no ads.</p>
 </header>
